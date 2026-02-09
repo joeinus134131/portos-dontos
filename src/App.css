@@ -1,0 +1,105 @@
+/* App-specific styles */
+
+/* Ensure smooth section transitions */
+section {
+  position: relative;
+}
+
+/* Image grayscale effect with hover transition */
+.grayscale {
+  filter: grayscale(100%) contrast(1.1);
+  transition: filter 0.5s ease;
+}
+
+.group:hover .grayscale {
+  filter: grayscale(0%) contrast(1);
+}
+
+/* Card hover lift effect */
+.card-dark {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-dark:hover {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Link underline animation */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: #B9FF2C;
+  transition: width 0.3s ease;
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Button ripple effect */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn-primary:active::after {
+  width: 200%;
+  height: 200%;
+}
+
+/* Responsive typography adjustments */
+@media (max-width: 768px) {
+  .font-mono-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .grayscale {
+    filter: grayscale(100%);
+  }
+}
+
+/* Focus styles for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #B9FF2C;
+  outline-offset: 2px;
+}
+
+/* Selection color */
+::selection {
+  background-color: #B9FF2C;
+  color: #0B0C10;
+}
